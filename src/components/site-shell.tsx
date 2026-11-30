@@ -44,7 +44,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-10 flex flex-col gap-2 border-t border-white/10 pt-5 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
-          <span>© {new Date().getFullYear()} TaskMint Labs. All rights reserved.</span><span>MintQA · Test smarter. Ship better.</span>
+          <span>© {new Date().getFullYear()} JIJUM Labs. All rights reserved.</span><span>MintQA · Test smarter. Ship better.</span>
         </div>
       </Container>
     </footer>
