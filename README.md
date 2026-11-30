@@ -1,8 +1,14 @@
 # MintQA
 
-**Test smarter. Ship better.** MintQA is an AI-powered website testing and quality assurance product by TaskMint Labs. This repository currently contains the **Phase 1 foundation**: a responsive public site, design system, navigation shells, configuration validation, and a health endpoint.
+**Test smarter. Ship better.** MintQA is an AI-powered website testing and quality assurance product by **JIJUM Labs**.
+
+This repository currently contains the **Phase 1 foundation**: a responsive public site, design system, navigation shells, configuration validation, and a health endpoint.
 
 > Authentication, database access, website scans, AI analysis, billing, and background workers are not implemented in Phase 1. The dashboard preview artwork is illustrative—not test output. No scan is run and no test data is generated.
+
+## Parent company
+
+**JIJUM Labs** builds AI-powered products, SaaS platforms, intelligent automation and digital solutions. MintQA remains a separate product name under the JIJUM Labs portfolio.
 
 ## Requirements
 
