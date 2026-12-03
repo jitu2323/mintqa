@@ -31,7 +31,7 @@ export default function HomePage() {
                 <ButtonLink href="/signup" className="min-h-12 px-6">Get started <ArrowIcon /></ButtonLink>
                 <ButtonLink href="#how-it-works" variant="secondary" className="min-h-12 px-6">See how it works</ButtonLink>
               </div>
-              <p className="mt-5 text-xs text-ink-500">Built for thoughtful teams by <span className="font-semibold text-ink-700">JIJUM Labs</span>.</p>
+              <p className="mt-5 text-xs text-ink-500">Built for thoughtful teams by <span className="font-semibold text-ink-700">TaskMint Lab JB</span>.</p>
             </div>
             <div className="relative mx-auto w-full max-w-[510px]" aria-label="Illustration of a website quality report preview" role="img">
               <div className="absolute -inset-5 rounded-[36px] bg-mint-100/70 blur-2xl" />
@@ -72,7 +72,7 @@ export default function HomePage() {
             </div>
           </Container>
         </section>
-        <section className="pb-20"><Container><div className="rounded-[28px] bg-ink-950 px-6 py-12 text-center text-white sm:px-12"><p className="text-xs font-semibold uppercase tracking-[.15em] text-[#91d8b2]">MintQA · JIJUM Labs</p><h2 className="mx-auto mt-4 max-w-2xl text-3xl font-semibold tracking-[-.045em] sm:text-4xl">Make website quality part of every good release.</h2><p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-white/60">See how MintQA can help your team build a more thoughtful testing routine.</p><ButtonLink href="/signup" className="mt-7 bg-white text-ink-950 shadow-none hover:bg-mint-50">Get started <ArrowIcon /></ButtonLink></div></Container></section>
+        <section className="pb-20"><Container><div className="rounded-[28px] bg-ink-950 px-6 py-12 text-center text-white sm:px-12"><p className="text-xs font-semibold uppercase tracking-[.15em] text-[#91d8b2]">MintQA · TaskMint Lab JB</p><h2 className="mx-auto mt-4 max-w-2xl text-3xl font-semibold tracking-[-.045em] sm:text-4xl">Make website quality part of every good release.</h2><p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-white/60">See how MintQA can help your team build a more thoughtful testing routine.</p><ButtonLink href="/signup" className="mt-7 bg-white text-ink-950 shadow-none hover:bg-mint-50">Get started <ArrowIcon /></ButtonLink></div></Container></section>
       </main>
       <Footer />
     </>
