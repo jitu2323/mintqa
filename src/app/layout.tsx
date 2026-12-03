@@ -11,17 +11,17 @@ export const metadata: Metadata = {
   description:
     "A clearer way to understand website quality. MintQA brings functionality, accessibility, and performance checks into one thoughtful workflow.",
   applicationName: "MintQA",
-  creator: "JIJUM Labs",
-  publisher: "JIJUM Labs",
+  creator: "TaskMint Lab JB",
+  publisher: "TaskMint Lab JB",
   openGraph: {
     type: "website",
     siteName: "MintQA",
     title: "MintQA — Test smarter. Ship better.",
     description:
-      "A clearer way to understand website quality. Built by JIJUM Labs.",
+      "A clearer way to understand website quality. Built by TaskMint Lab JB.",
   },
 };
- 
+
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en">
