@@ -2,9 +2,13 @@
 
 **Test smarter. Ship better.** MintQA is an AI-powered website testing and quality assurance product by **TaskMint Lab JB**.
 
+## Current project status
+
 This repository currently contains the **Phase 1 foundation**: a responsive public site, design system, navigation shells, configuration validation, and a health endpoint.
 
 > Authentication, database access, website scans, AI analysis, billing, and background workers are not implemented in Phase 1. The dashboard preview artwork is illustrative—not test output. No scan is run and no test data is generated.
+
+MintQA's public code and project documentation describe the current foundation, not a promise that future product capabilities are already available.
 
 ## Parent company
 
@@ -48,6 +52,8 @@ npm run build     # production build
 npm start         # serve the production build
 ```
 
+There is no dedicated automated test script in the Phase 1 package.
+
 ## Design and code organization
 
 - `src/app/` — App Router routes, shared root layout, and API route
@@ -72,3 +78,9 @@ The interface uses a restrained mint-and-neutral palette, system font fallbacks,
 - Subscription management and payment processing
 
 These require additional phases and, for integrations, service credentials and worker infrastructure. No deployment has been configured.
+
+## Contributing and security
+
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+- Read [SECURITY.md](SECURITY.md) to report a vulnerability privately.
+- This project is licensed under the [MIT License](LICENSE).
