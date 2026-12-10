@@ -4,20 +4,21 @@
 
 ## Current project status
 
-This repository currently contains the **Phase 1 foundation**: a responsive public site, design system, navigation shells, configuration validation, and a health endpoint.
+MintQA is in active development. The Phase 2 implementation is prepared on the `phase-2-auth-projects` branch; it is **not production-ready until a dedicated Supabase project is configured, the migration is applied, CI passes, and the deployed auth flow is tested**.
 
-> Authentication, database access, website scans, AI analysis, billing, and background workers are not implemented in Phase 1. The dashboard preview artwork is illustrative—not test output. No scan is run and no test data is generated.
+Phase 2 adds:
+- Supabase Auth using cookie-based SSR sessions and email/password sign-in
+- A user-owned projects table with Row Level Security
+- Create, rename, update website URL, and delete project flows
+- Server-side user verification and ownership-scoped database operations
 
-MintQA's public code and project documentation describe the current foundation, not a promise that future product capabilities are already available.
-
-## Parent company
-
-**TaskMint Lab JB** builds AI-powered products, SaaS platforms, intelligent automation and digital solutions. MintQA remains a separate product name under the TaskMint Lab JB portfolio.
+Website scanning, test execution, AI analysis, billing, and background workers are **not implemented**. The dashboard does not claim to have run tests or generated scan results.
 
 ## Requirements
 
-- Node.js 20.9 or later
-- npm 10 or later (or a compatible npm release)
+- Node.js 22 or later
+- npm 10 or later
+- A dedicated Supabase project for MintQA
 
 ## Install and run locally
 
@@ -27,57 +28,55 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Public routes included:
+Open [http://localhost:3000](http://localhost:3000).
 
-- `/` — landing page
-- `/login` — login shell (disabled until authentication is implemented)
-- `/signup` — signup shell (disabled until authentication is implemented)
-- `/pricing` — pricing preview (no billing)
+## Supabase setup
+
+1. Create a **separate Supabase project for MintQA**. Do not reuse the JITU-AI project.
+2. Copy the project URL and publishable key into `.env.local`:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+3. Apply the SQL migration in `supabase/migrations/` to the MintQA database.
+4. In Supabase Auth settings, set the Site URL to your local or deployed MintQA origin and add the matching redirect URL ending in `/auth/callback`.
+5. For production email delivery, configure an SMTP provider and test confirmation emails. The default email service may have restrictive sending limits.
+6. Add the same two public values to the hosting provider's environment variables, then redeploy.
+
+The migration explicitly grants the authenticated role access to the projects table and enables owner-scoped RLS policies. New Supabase projects do not automatically expose newly created public tables through the Data API; do not remove the explicit grants or RLS policies.
+
+**Never add a service-role key or secret API key to a `NEXT_PUBLIC_*` variable or commit it to Git.** The application uses only the publishable key in its browser/server SSR clients.
+
+## Routes
+
+- `/` — public landing page
+- `/login` — email/password sign-in
+- `/signup` — account creation with email confirmation
+- `/auth/callback` — exchanges the email confirmation code for a session
+- `/dashboard` — authenticated project workspace
+- `/pricing` — pricing preview; no billing
 - `/docs` — product and implementation notes
 - `/api/health` — application configuration health check
-
-## Configuration
-
-Phase 1 requires no credentials or external services. Copy `.env.example` to `.env.local` for local development; optional Supabase URL and anon-key placeholders are included for future work. Configure both values together or leave both blank. The health endpoint validates their pairing and URL format, but does not connect to Supabase or validate that the key is active.
-
-Do not put service-role keys, AI provider keys, database passwords, or other server secrets in `NEXT_PUBLIC_*` variables. Those integrations are outside Phase 1.
 
 ## Scripts
 
 ```bash
-npm run dev       # local development server
-npm run lint      # ESLint
-npm run typecheck # TypeScript checks
-npm run build     # production build
-npm start         # serve the production build
+npm run dev
+npm run lint
+npm run typecheck
+npm run build
+npm start
 ```
 
-There is no dedicated automated test script in the Phase 1 package.
+## Security boundaries
 
-## Design and code organization
+- Supabase sessions use secure server-managed cookies through `@supabase/ssr`.
+- Protected dashboard data is loaded on the server after verifying the user.
+- Every project query is constrained by the authenticated user; RLS independently enforces ownership.
+- User-editable metadata is not used for authorization.
+- The website URL is stored only. **MintQA does not fetch or scan it in Phase 2.** SSRF protections and isolated scan workers are required before any scan feature is added.
 
-- `src/app/` — App Router routes, shared root layout, and API route
-- `src/components/` — reusable brand, layout, and UI components
-- `src/lib/` — server-side configuration validation
-- `src/app/globals.css` — Tailwind CSS v4 import and MintQA design tokens
+## Roadmap
 
-The interface uses a restrained mint-and-neutral palette, system font fallbacks, semantic landmarks, focus-visible styling, responsive navigation, and reusable button, section-heading, container, and logo components.
-
-## Health endpoint
-
-`GET /api/health` returns a minimal status document with HTTP `200` when optional environment configuration is valid, or `503` when it is incomplete/invalid. It never returns environment values. This endpoint is a basic process/configuration check, not a dependency readiness check.
-
-## Not yet included
-
-- Authentication or account creation
-- Dashboard and persisted projects/test history
-- Playwright/Lighthouse/axe-core execution
-- SSRF-protected testing workers
-- AI analysis
-- Supabase schema or policies
-- Subscription management and payment processing
-
-These require additional phases and, for integrations, service credentials and worker infrastructure. No deployment has been configured.
+See [ROADMAP.md](ROADMAP.md) for the phase-by-phase product plan.
 
 ## Contributing and security
 
