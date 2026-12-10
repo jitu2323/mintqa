@@ -33,7 +33,7 @@ async function requireUser() {
 
 export async function createProject(formData: FormData) {
   const input = readProjectInput(formData);
-  if ("error" in input) redirect(`/dashboard?error=${encodeURIComponent(input.error)}`);
+  if ("error" in input && input.error) redirect(`/dashboard?error=${encodeURIComponent(input.error)}`);
 
   const { supabase, user } = await requireUser();
   const { error } = await supabase.from("projects").insert({
@@ -52,7 +52,7 @@ export async function updateProject(formData: FormData) {
   if (!/^[0-9a-f-]{36}$/i.test(id)) redirect("/dashboard?error=Invalid%20project");
 
   const input = readProjectInput(formData);
-  if ("error" in input) redirect(`/dashboard?error=${encodeURIComponent(input.error)}`);
+  if ("error" in input && input.error) redirect(`/dashboard?error=${encodeURIComponent(input.error)}`);
 
   const { supabase, user } = await requireUser();
   const { data, error } = await supabase
