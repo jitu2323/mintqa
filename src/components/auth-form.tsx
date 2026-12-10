@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -9,6 +10,7 @@ type AuthFormProps = {
 };
 
 export function AuthForm({ mode, configured }: AuthFormProps) {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -36,7 +38,8 @@ export function AuthForm({ mode, configured }: AuthFormProps) {
         if (error) throw error;
 
         if (data.session) {
-          window.location.assign("/dashboard");
+          router.replace("/dashboard");
+          router.refresh();
           return;
         }
 
