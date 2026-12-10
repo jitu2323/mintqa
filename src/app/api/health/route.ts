@@ -10,9 +10,12 @@ export function GET() {
     {
       status: environment.valid ? "ok" : "misconfigured",
       service: "mintqa-web",
-      phase: 1,
+      phase: 2,
       timestamp: new Date().toISOString(),
-      checks: { environment: environment.valid ? "ok" : "error" },
+      checks: {
+        environment: environment.valid ? "ok" : "error",
+        supabase: environment.valid && environment.supabaseConfigured ? "configured" : "not_configured",
+      },
       ...(environment.valid ? {} : { error: environment.error }),
     },
     {
