@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ArrowIcon, ButtonLink, capabilityIcons, CheckIcon, Container, SectionHeading } from "@/components/ui";
 import { Footer, Header } from "@/components/site-shell";
 
