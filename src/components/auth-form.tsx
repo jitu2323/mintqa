@@ -51,7 +51,8 @@ export function AuthForm({ mode, configured }: AuthFormProps) {
         });
 
         if (error) throw error;
-        window.location.assign("/dashboard");
+        router.replace("/dashboard");
+        router.refresh();
         return;
       }
     } catch (error) {
